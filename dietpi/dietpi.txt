@@ -1,0 +1,74 @@
+# ===========================================================================
+# dietpi.txt — first-boot automation overlay for a Hermes Agent appliance
+# ---------------------------------------------------------------------------
+# This is a TRIMMED overlay showing only the keys that matter for an
+# unattended Hermes install. Recommended workflow:
+#
+#   1. Flash the official DietPi image for the Raspberry Pi 4 (64-bit).
+#   2. Open the FAT "boot" partition and open the existing /boot/dietpi.txt.
+#   3. Set the keys below to these values (or replace the file wholesale if
+#      you started from the upstream dietpi.txt and only changed these).
+#   4. Drop Automation_Custom_Script.sh next to it on the boot partition.
+#   5. (Wi-Fi only) also drop dietpi-wifi.txt and set the Wi-Fi keys below.
+#
+# Full reference: https://dietpi.com/docs/usage/#dietpi-automation
+# Canonical file: https://github.com/MichaIng/DietPi/blob/master/dietpi.txt
+# ===========================================================================
+
+# --- Licence + fully-unattended mode ---------------------------------------
+AUTO_SETUP_ACCEPT_LICENSE=1
+# 1 = run the whole first-boot install with NO interactive prompts.
+AUTO_SETUP_AUTOMATED=1
+
+# --- Credentials / locale / identity ---------------------------------------
+# CHANGE THIS — it is the root + dietpi password and seeds software installs.
+AUTO_SETUP_GLOBAL_PASSWORD=ChangeMe_Hermes!
+AUTO_SETUP_LOCALE=en_US.UTF-8
+AUTO_SETUP_KEYBOARD_LAYOUT=us
+AUTO_SETUP_TIMEZONE=UTC
+AUTO_SETUP_NET_HOSTNAME=hermes-pi
+
+# --- Networking -------------------------------------------------------------
+# Ethernet on by default. For Wi-Fi: set WIFI_ENABLED=1 and fill dietpi-wifi.txt.
+AUTO_SETUP_NET_ETHERNET_ENABLED=1
+AUTO_SETUP_NET_WIFI_ENABLED=0
+AUTO_SETUP_NET_WIFI_COUNTRY_CODE=US
+# DHCP by default. For a fixed address (handy for the dashboard), set
+# USESTATIC=1 and fill the four fields below.
+AUTO_SETUP_NET_USESTATIC=0
+#AUTO_SETUP_NET_STATIC_IP=192.168.1.50
+#AUTO_SETUP_NET_STATIC_MASK=255.255.255.0
+#AUTO_SETUP_NET_STATIC_GATEWAY=192.168.1.1
+#AUTO_SETUP_NET_STATIC_DNS=9.9.9.9 149.112.112.112
+# Wait for network before continuing first-boot (so the installer can reach the net).
+AUTO_SETUP_BOOT_WAIT_FOR_NETWORK=1
+
+# --- SSH + logging ----------------------------------------------------------
+# -2 = OpenSSH (recommended so you can manage the box headless).
+AUTO_SETUP_SSH_SERVER_INDEX=-2
+AUTO_SETUP_LOGGING_INDEX=-1
+AUTO_SETUP_HEADLESS=1
+AUTO_SETUP_DESKTOP=none
+
+# --- Hermes dependency packages --------------------------------------------
+# DietPi software catalogue IDs:
+#   7   = FFmpeg        9  = Node.js
+#   17  = Git           130 = Python 3 (runtime, venv, dev headers)
+AUTO_SETUP_INSTALL_SOFTWARE_ID=7 9 17 130
+# Extra APT packages the Hermes installer also relies on:
+AUTO_SETUP_APT_INSTALLS=ripgrep build-essential curl ca-certificates jq pkg-config
+
+# --- Custom script: kick off the Hermes installer at end of first boot ------
+# 0 = run the local /boot/Automation_Custom_Script.sh.
+# (Alternatively, host the script and set this to its https:// URL instead.)
+AUTO_SETUP_CUSTOM_SCRIPT_EXEC=0
+
+# --- Pi tuning --------------------------------------------------------------
+CONFIG_CPU_GOVERNOR=ondemand
+CONFIG_NTP_MODE=2
+AUTO_SETUP_SWAPFILE_SIZE=1
+AUTO_SETUP_SWAPFILE_LOCATION=/var/swap
+
+# --- Survey / housekeeping --------------------------------------------------
+SURVEY_OPTED_IN=0
+CONFIG_CHECK_DIETPI_UPDATES=1

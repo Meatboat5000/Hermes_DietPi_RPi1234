@@ -1,0 +1,73 @@
+# ===========================================================================
+# hermes.conf  —  answer file for UNATTENDED Hermes Agent installs
+# ===========================================================================
+# Copy to "hermes.conf" and edit. The installer reads it automatically when
+# present in the same directory, or pass it explicitly:
+#
+#     sudo ./install-hermes.sh --unattended --config /path/to/hermes.conf
+#
+# Every value here can also be supplied as an environment variable of the
+# same name. CLI flags override the file; the file overrides built-in
+# defaults. Lines are plain "KEY=value" (this file is sourced by bash, so
+# quote values containing spaces).
+# ===========================================================================
+
+# --- Install method ---------------------------------------------------------
+# native  = run the official Hermes installer + systemd services (recommended
+#           for a Raspberry Pi appliance: lighter, starts on boot).
+# docker  = install Docker + Compose and run the upstream docker-compose stack.
+INSTALL_METHOD=native
+
+# --- Service account --------------------------------------------------------
+HERMES_USER=hermes
+HERMES_HOME=/home/hermes
+
+# --- Model provider ---------------------------------------------------------
+# The agent auto-detects its provider from whichever API key is present in
+# the .env file. Pick ONE provider key to seed unattended. Common choices:
+#
+#   OPENROUTER_API_KEY  -> 300+ models, easiest single key (recommended)
+#   ANTHROPIC_API_KEY   -> Claude models direct
+#   OPENAI_API_KEY      -> OpenAI direct
+#   GEMINI_API_KEY      -> Google Gemini
+#   OLLAMA_BASE_URL     -> point at a local/remote Ollama (no key)
+#
+# Set the env-var NAME and its VALUE:
+HERMES_PROVIDER_KEY_NAME=OPENROUTER_API_KEY
+HERMES_PROVIDER_KEY_VALUE=
+
+# Optional: default model id (leave blank to keep Hermes' built-in default).
+# e.g. anthropic/claude-opus-4.6  |  openai/gpt-5  |  meta-llama/llama-3.1-70b
+HERMES_MODEL=
+
+# --- Web dashboard ----------------------------------------------------------
+# https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard
+ENABLE_DASHBOARD=1
+DASHBOARD_PORT=9119
+# 127.0.0.1 = local only (no auth needed).
+# 0.0.0.0   = reachable from your LAN; REQUIRES the credentials below or the
+#             dashboard refuses to start.
+DASHBOARD_HOST=127.0.0.1
+DASHBOARD_USERNAME=admin
+DASHBOARD_PASSWORD=
+# Leave blank to auto-generate a signing secret (recommended).
+DASHBOARD_SECRET=
+
+# --- Messaging gateway (optional) -------------------------------------------
+# Run the unified gateway (Telegram/Discord/Slack/WhatsApp/Signal/...) as a
+# service. Provide the relevant tokens via EXTRA_ENV below or edit ~/.hermes/.env
+# after install, then `systemctl restart hermes-gateway`.
+ENABLE_GATEWAY=0
+
+# --- Extra environment variables --------------------------------------------
+# Anything here is appended verbatim to ~/.hermes/.env. One KEY=value per line,
+# separated by an actual newline inside the quotes. Example:
+# EXTRA_ENV="TELEGRAM_BOT_TOKEN=123:abc
+# TELEGRAM_ALLOWED_USERS=@me
+# EXA_API_KEY=exa-..."
+EXTRA_ENV=""
+
+# --- System tuning ----------------------------------------------------------
+# Create/enlarge a swap file (MiB). Helps the install + model context on a
+# Pi 4 with 2-4GB RAM. 0 = leave swap untouched.
+SWAP_MIB=2048

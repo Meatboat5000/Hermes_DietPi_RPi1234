@@ -1,0 +1,28 @@
+[Unit]
+Description=Hermes Agent — web dashboard
+Documentation=https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__HERMES_USER__
+Group=__HERMES_USER__
+WorkingDirectory=__HERMES_HOME__
+EnvironmentFile=-__HERMES_HOME__/.hermes/.env
+ExecStart=/bin/bash -lc '__HERMES_BIN__ dashboard --host __DASH_HOST__ --port __DASH_PORT__ --no-open'
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+Nice=10
+MemoryHigh=600M
+MemoryMax=800M
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=__HERMES_HOME__/.hermes
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

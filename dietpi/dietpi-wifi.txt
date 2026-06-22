@@ -1,0 +1,31 @@
+# ===========================================================================
+# dietpi-wifi.txt — Wi-Fi credentials for unattended DietPi first boot
+# ---------------------------------------------------------------------------
+# Only needed if you set AUTO_SETUP_NET_WIFI_ENABLED=1 in dietpi.txt.
+# Place this file on the FAT boot partition alongside dietpi.txt.
+# DietPi supports up to 10 entries (indices 0-9); it connects to the first
+# one that is in range. Most users only fill index 0.
+#
+# Reference: https://dietpi.com/docs/usage/#how-to-setup-a-wifi-connection
+# ===========================================================================
+
+# --- Network 0 (primary) ----------------------------------------------------
+aWIFI_SSID[0]='YourWiFiName'
+aWIFI_KEY[0]='YourWiFiPassword'
+# Key management: WPA-PSK for normal WPA2/WPA3 home networks.
+aWIFI_KEYMGR[0]='WPA-PSK'
+# The following are only for WPA-EAP / enterprise networks; leave blank otherwise.
+aWIFI_PROTO[0]=''
+aWIFI_PAIRWISE[0]=''
+aWIFI_AUTH_ALG[0]=''
+aWIFI_EAP[0]=''
+aWIFI_IDENTITY[0]=''
+aWIFI_PASSWORD[0]=''
+aWIFI_PHASE1[0]=''
+aWIFI_PHASE2[0]=''
+aWIFI_CERT[0]=''
+
+# --- Network 1 (optional fallback) -----------------------------------------
+aWIFI_SSID[1]=''
+aWIFI_KEY[1]=''
+aWIFI_KEYMGR[1]='WPA-PSK'

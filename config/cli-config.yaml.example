@@ -1,0 +1,26 @@
+# ===========================================================================
+# OPTIONAL starter config  ->  ~/.hermes/cli-config.yaml
+# ===========================================================================
+# Hermes generates and manages its own config (via `hermes setup` or the web
+# dashboard). You normally DO NOT need this file — provider keys in ~/.hermes/.env
+# plus the built-in defaults are enough to boot.
+#
+# The installer never overwrites an existing ~/.hermes/cli-config.yaml. Copy
+# this in by hand only if you want to pin a few values declaratively, and
+# always check the authoritative schema in the upstream example:
+#   https://github.com/NousResearch/hermes-agent/blob/main/cli-config.yaml.example
+# ===========================================================================
+
+model:
+  # Provider is auto-detected from the API key in .env unless pinned here.
+  default: anthropic/claude-opus-4.6
+  provider: auto
+
+agent:
+  max_iterations: 60
+
+# The web dashboard binding is controlled by the systemd service flags this
+# installer writes (--host/--port); these are mirrored here for reference.
+dashboard:
+  host: 127.0.0.1
+  port: 9119

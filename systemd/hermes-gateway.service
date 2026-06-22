@@ -1,0 +1,30 @@
+[Unit]
+Description=Hermes Agent — messaging gateway
+Documentation=https://hermes-agent.nousresearch.com/docs/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__HERMES_USER__
+Group=__HERMES_USER__
+WorkingDirectory=__HERMES_HOME__
+EnvironmentFile=-__HERMES_HOME__/.hermes/.env
+# Login shell so uv-managed PATH and the hermes shim resolve correctly.
+ExecStart=/bin/bash -lc '__HERMES_BIN__ gateway run'
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+# Resource guard rails suited to a Raspberry Pi 4.
+Nice=5
+MemoryHigh=1200M
+MemoryMax=1500M
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=__HERMES_HOME__/.hermes
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
